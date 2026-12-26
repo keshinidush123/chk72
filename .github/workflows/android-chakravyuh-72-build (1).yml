@@ -1,0 +1,96 @@
+# Android APK build for ચક્રવ્યૂહ ૭૨ (Chakravyuh 72)
+# Vite + React web app -> wrapped with Capacitor -> built with Gradle.
+# Result: chakravyuh-72-debug.apk is uploaded as a workflow artifact.
+# Put this file at: .github/workflows/android-chakravyuh-72-build.yml
+
+name: Android Build (ચક્રવ્યૂહ ૭૨)
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build web app (dist/)
+        run: npm run build
+
+      - name: Install Capacitor 9
+        run: npm install --legacy-peer-deps --no-audit --no-fund --no-save @capacitor/core@9 @capacitor/android@9 @capacitor/cli@9
+
+      - name: Create Android project with Capacitor
+        run: |
+          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
+            npx cap init "ચક્રવ્યૂહ ૭૨" com.chakravyuh72.app --web-dir dist
+          fi
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # The ubuntu-latest image already ships the Android SDK (ANDROID_HOME is set).
+      # Do NOT use android-actions/setup-android here: it tries to install the
+      # old "tools" package and fails on cmdline-tools 16 with
+      # "Warning: Failed to find package 'tools'".
+      - name: Install Android platform and build tools
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER=$(command -v sdkmanager || true)
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under $SDK"
+            ls -la "$SDK" || true
+            exit 1
+          fi
+          echo "Using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - name: Point Gradle at the Android SDK
+        run: echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > android/local.properties
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Copy APK to output name
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk chakravyuh-72-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chakravyuh-72-debug-apk
+          path: chakravyuh-72-debug.apk
+          if-no-files-found: error
+          retention-days: 30
