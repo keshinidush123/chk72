@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#e8dac0" />
+  <circle cx="256" cy="256" r="208" fill="#d8b0c2" stroke="#6f4256" stroke-width="6" />
+  <circle cx="256" cy="256" r="174" fill="#b1b9d1" stroke="#465070" stroke-width="5" />
+  <circle cx="256" cy="256" r="142" fill="#97b06f" stroke="#3f5222" stroke-width="5" />
+  <circle cx="256" cy="256" r="110" fill="#7d9b52" stroke="#314417" stroke-width="4.5" />
+  <circle cx="256" cy="256" r="80" fill="#9e8f53" stroke="#453c1a" stroke-width="4.5" />
+  <circle cx="256" cy="256" r="54" fill="#de9a4c" stroke="#663a10" stroke-width="4.5" />
+  <circle cx="256" cy="256" r="28" fill="#cf7b27" stroke="#522906" stroke-width="4" />
+  <circle cx="256" cy="256" r="12" fill="#ffd970" />
+  <g stroke="#6f4256" stroke-width="5" stroke-linecap="round">
+    <line x1="256" y1="48" x2="256" y2="82" />
+    <line x1="256" y1="430" x2="256" y2="464" />
+    <line x1="48" y1="256" x2="82" y2="256" />
+    <line x1="430" y1="256" x2="464" y2="256" />
+    <line x1="109" y1="109" x2="133" y2="133" />
+    <line x1="379" y1="379" x2="403" y2="403" />
+    <line x1="403" y1="109" x2="379" y2="133" />
+    <line x1="133" y1="379" x2="109" y2="403" />
+  </g>
+</svg>

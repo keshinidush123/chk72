@@ -1,0 +1,6 @@
+{
+  "name": "ચક્રવ્યૂહ ૭૨",
+  "description": "મહાભારતના દ્રોણ પર્વ પર આધારિત ૭-સ્તરીય ચક્રવ્યૂહ (પદ્મવ્યૂહ) યુદ્ધ અનુભવ — અભિમન્યુ સાથે સાત ફરતા ઘેરા ભેદીને કેન્દ્રમાં સ્થિર દુર્યોધન સુધી પહોંચો.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
